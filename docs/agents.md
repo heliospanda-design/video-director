@@ -1,8 +1,8 @@
 # 用你习惯的 Agent 拍一条短片
 
-[看样片](../README.md#从分镜到成片)　·　[豆包工作](../README.md#豆包工作)　·　[Codex](../README.md#codex)　·　[Antigravity](../README.md#antigravity)　·　[豆包版 ZIP](https://github.com/heliospanda-design/video-director/raw/refs/heads/main/packages/video-director-doubao.zip)　·　[通用版 ZIP](https://github.com/heliospanda-design/video-director/raw/refs/heads/main/packages/video-director.zip)
+[看样片](../README.md#从分镜到成片)　·　[豆包工作](../README.md#豆包工作)　·　[Codex](../README.md#codex)　·　[Antigravity](../README.md#antigravity)　·　[编程 Agent 速查](#编程-agent-安装与调用)　·　[豆包版 ZIP](https://github.com/heliospanda-design/video-director/raw/refs/heads/main/packages/video-director-doubao.zip)　·　[通用版 ZIP](https://github.com/heliospanda-design/video-director/raw/refs/heads/main/packages/video-director.zip)
 
-手里只有一个选题，先用下面的指令打磨脚本。想看画面，可以从[即梦](#即梦-agent)、[Lovart](#lovart) 或 [Manus](#manus) 试一镜。已有一盘素材和改稿意见，可以用 [WorkBuddy](#workbuddy)、[ChatGPT](#chatgpt) 或 [OpenClaw](#openclaw) 接着整理。
+手里只有一个选题，先用下面的指令打磨脚本。想看画面，可以从[即梦](#即梦-agent)、[Lovart](#lovart) 或 [Manus](#manus) 试一镜。已有一盘素材和改稿意见，可以用 [WorkBuddy](#workbuddy)、[ChatGPT](#chatgpt) 或 [OpenClaw](#openclaw) 接着整理。想直接写代码画动画，可以从[两秒试拍](#用代码试拍一镜)开始。
 
 ## 可复制的导演指令
 
@@ -71,6 +71,59 @@ https://github.com/heliospanda-design/video-director
 在 Plugins → Skills → My skills 导入[通用包](https://github.com/heliospanda-design/video-director/raw/refs/heads/main/packages/video-director.zip)。也可将包解压到运行 OpenClaw 的工作区下的 `skills/video-director/`，确认该目录直接包含 `SKILL.md`。新开对话后说“用 video-director 排一下这三张产品图的镜头顺序。先列出当前能用的画面、声音和视频工具，不生成付费素材”。
 
 如果 Agent 在另一台机器上运行，它需要能访问那里的素材。配置可用的视频服务后才会出现 `video_generate`，生成片段后还要单独核对整片剪辑、混音和导出。参见 [OpenClaw 技能说明](https://docs.openclaw.ai/tools/skills)和[视频工具说明](https://docs.openclaw.ai/tools/video-generation)。
+
+## 编程 Agent 安装与调用
+
+想用代码拍出[智能花盆](../README.md#从分镜到成片)这样的短片，可以从自己常用的编辑器或命令行开始。先用一镜检查能否渲染，再决定怎么做整片。
+
+1. 下载[通用版 ZIP](https://github.com/heliospanda-design/video-director/raw/refs/heads/main/packages/video-director.zip)。打开你的短片项目，按下表选一行，在项目根目录下创建对应文件夹。
+2. 把 ZIP **里面的内容**解压进去。以 Cursor 为例，最终路径是 `.cursor/skills/video-director/SKILL.md`。保留同级的 `scripts/`、`assets/`、`references/`、`examples/` 和 `LICENSE`，避免多套一层文件夹。
+3. 在这个项目里新开对话，按右栏调用技能，接着发[试拍需求](#用代码试拍一镜)。只想试用时，无需把文件提交到远程仓库。
+
+下面列出各工具的一种项目级安装方式。点击名称可查官方文档。
+
+| 编程 Agent | 通用包解压到项目中的哪个目录 | 怎么调用 |
+| --- | --- | --- |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/video-director/` | 输入 `$video-director` 或在技能列表中选择 |
+| [Antigravity](https://antigravity.google/docs/skills/) | `.agents/skills/video-director/` | 在 App 或交互式 CLI 里输入 `/video-director` |
+| [Cursor](https://cursor.com/docs/skills) | `.cursor/skills/video-director/` | 在 Agent 对话里输入 `/`，选择 `video-director` |
+| [GitHub Copilot](https://code.visualstudio.com/docs/agent-customization/agent-skills)（VS Code） | `.github/skills/video-director/` | 在 Copilot 聊天框输入 `/`，选择 `video-director` |
+| [TRAE IDE](https://docs.trae.cn/ide_skills?lang=zh) | `.trae/skills/video-director/` | 在「设置 → 技能与命令」确认已启用，输入 `/video-director` |
+| [Qoder](https://docs.qoder.com/zh/extensions/skills) | `.qoder/skills/video-director/` | 输入 `/video-director` |
+| [腾讯 CodeBuddy IDE](https://www.codebuddy.cn/docs/ide/Features/Skills) · [CLI](https://www.codebuddy.cn/docs/cli/skills) | `.codebuddy/skills/video-director/` | 在 IDE 里说“用 video-director 做分镜”，CLI 可输入 `/video-director` |
+| [Cline](https://docs.cline.bot/customization/skills) | `.cline/skills/video-director/` | 在 Skills 里确认启用，输入 `/video-director` |
+| [Devin Local](https://docs.devin.ai/desktop/devin-local/customizations) | `.devin/skills/video-director/` | 输入 `/video-director`。沿用 Windsurf 项目时也能读取 `.windsurf/skills/` |
+| [OpenCode](https://opencode.ai/docs/skills) | `.opencode/skills/video-director/` | 在提示词中输入 `@video-director`，当前 Agent 需有使用技能的权限 |
+| [Kimi Code CLI](https://moonshotai.github.io/kimi-cli/en/customization/skills.html) | `.kimi/skills/video-director/` | 输入 `/skill:video-director`，后面接任务 |
+| [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) | `.qwen/skills/video-director/` | 输入 `/video-director`。单独输入 `/skills` 可查看技能列表 |
+| [Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/)（已有可用环境） | `.gemini/skills/video-director/` | 用 `/skills reload` 刷新，`/skills list` 检查，再说“请用 video-director 做分镜” |
+
+- **同时用多个工具**时，Codex、Antigravity、Cursor 的 Agent 窗口、TRAE IDE、OpenCode 和 Qwen Code 都能读取项目下的 `.agents/skills/video-director/`。已有一份可用副本就不必重复安装。使用远程会话时，技能、素材和渲染程序都要能从实际运行任务的环境访问。
+- **用 Google 个人账号的读者**可直接看 [Antigravity 安装方法](../README.md#antigravity)。Google 已调整部分个人账号访问 Gemini CLI 的方式，适用范围见[官方说明](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals?hl=en)。
+
+## 用代码试拍一镜
+
+先按上表选好技能，再复制这段话。可以用你自己的产品替换花盆。
+
+```text
+做一条 12 秒、9:16 的智能花盆无声短片。水壶差点浇下去，绿灯亮起，
+主人看到土壤还湿，把手机提醒改到明早八点。
+请用 JavaScript 和 Canvas 绘制物体、文字和动画，最后用 FFmpeg 编码。
+不调用视频生成模型。先检查当前环境能否运行绘制程序、编码并交付 MP4。
+这一轮只给三镜脚本、关键帧和转场设计，标清秒数，等我确认。
+```
+
+对分镜满意后，再发第二条。
+
+```text
+先只试第一镜的两秒。壶嘴逐渐倾斜，水滴拉长，快落下时手收住，
+水滴轻轻晃两下。导出 540 × 960、30 fps 的无声 MP4，附上动画源码。
+先让我看动作，其他镜头等我确认。
+```
+
+能拿到可播放的片段后，再决定是否按确认稿制作全片。首页高清版是 1080 × 1920、60 fps，12 秒共 720 帧。试拍用较小画幅，方便快速改动作。
+
+**只有脚本或 HTML 时**，先检查 Agent 有没有执行命令、启动绘制程序、写入文件和传回成片的权限。只能写代码时，让它交付绘制源码、依赖和本地运行步骤。安装包提供审稿工具，不包含花盆短片的渲染工程。
 
 ## 换工具继续拍
 

@@ -2,13 +2,15 @@
 
 把你的 AI Agent 变成视频导演。先看分镜、改台词、定角色、挑声音，也可以先试拍最难的两镜。**等你确认这一版，再做完整视频。**
 
-有对话就能一起改稿。能否出图、配音和导出 MP4，取决于你使用的 Agent 接了哪些[制作工具](#能做到哪一步)。
+想做产品演示或界面动画？可以让[编程 Agent](docs/agents.md#编程-agent-安装与调用)直接写代码绘制画面。下面的智能花盆短片就是这样做的。
 
-**[下载豆包版 ZIP](https://github.com/heliospanda-design/video-director/raw/refs/heads/main/packages/video-director-doubao.zip)**　·　**[下载通用版 ZIP](https://github.com/heliospanda-design/video-director/raw/refs/heads/main/packages/video-director.zip)**　·　[按平台安装](#选你用的-agent)　·　[无需安装也能试](#先试一次)　·　[MITNC-1.0](LICENSE)
+**[下载豆包版 ZIP](https://github.com/heliospanda-design/video-director/raw/refs/heads/main/packages/video-director-doubao.zip)**　·　**[下载通用版 ZIP](https://github.com/heliospanda-design/video-director/raw/refs/heads/main/packages/video-director.zip)**　·　[按平台安装](#选你用的-agent)　·　[编程 Agent 速查](docs/agents.md#编程-agent-安装与调用)　·　[无需安装也能试](#先试一次)　·　[MITNC-1.0](LICENSE)
 
 ## 从分镜到成片
 
 **《今天，还要浇水吗？》**　智能花盆概念短片 · 12 秒 · 竖版 · 无声
+
+**这是一支纯代码动画。制作全片无需调用视频生成模型。**
 
 水壶刚抬起来，花盆亮了绿灯。土还湿着，今天不用浇。点一下手机，明早八点再提醒。
 
@@ -25,7 +27,9 @@
 
 **[下载高清 MP4](https://github.com/heliospanda-design/video-director/raw/refs/heads/main/examples/planter/planter.mp4)**　1080 × 1920 · 60 fps　｜　[看三镜脚本](examples/planter/review.json)　｜　[查看审阅页大图](examples/preview.png)
 
-这支短片沿用示例的三张关键帧，用 Canvas 逐帧绘制水滴、叶片和手机交互，再用 FFmpeg 合成。你可以对照第二镜，看看花盆的绿灯怎样接到手机上的提醒开关。
+**720 帧是怎么画出来的？** 先用三张关键帧定下构图，再用 JavaScript 控制每一帧的动作。水滴悬在壶嘴，叶片轻晃，花盆上的绿灯变成手机里的提醒开关。浏览器用 Canvas 在本地绘制画面，FFmpeg 把这 720 帧编码为上面的高清 MP4。
+
+[复制一段指令，让编程 Agent 试拍一镜 →](docs/agents.md#用代码试拍一镜)
 
 ## 先试一次
 
@@ -48,7 +52,11 @@
 | [腾讯 WorkBuddy](docs/agents.md#workbuddy) | 在「技能」上传通用包 | 从产品资料提炼脚本，逐镜改词 |
 | [ChatGPT](docs/agents.md#chatgpt) | 有技能入口就上传，否则粘贴指令 | 先比较两个开场和三句短旁白 |
 | [OpenClaw](docs/agents.md#openclaw) | 导入通用包，检查已连接的工具 | 先整理素材，列出还缺哪些镜头 |
-| [Codex](#codex) · [Antigravity](#antigravity) | 共用一个本地技能目录 | 生成可批注的离线审阅页，再试做动态样片 |
+| [Codex](#codex) · [Antigravity](#antigravity) | 可共用本地技能目录 | 生成可批注的离线审阅页，再试做动态样片 |
+| [Cursor、GitHub Copilot、Cline](docs/agents.md#编程-agent-安装与调用) | 将通用包解压到项目的技能目录 | 让水壶停在半空，先看两秒动画 |
+| [TRAE、Qoder、CodeBuddy](docs/agents.md#编程-agent-安装与调用) | 在项目里添加技能 | 用 Canvas 画出水滴和叶片 |
+| [OpenCode、Kimi Code CLI、Qwen Code](docs/agents.md#编程-agent-安装与调用) | 按速查表选择路径和命令 | 试做绿灯变成手机开关的转场 |
+| [Devin Local、Gemini CLI](docs/agents.md#编程-agent-安装与调用) | 查看 Windsurf 旧目录与 Google 账号说明 | 检查本地环境，导出一小段 MP4 |
 
 **想先试试流程？** [复制导演指令](docs/agents.md#可复制的导演指令)，再发下面的[花盆短片需求](#从一句话开始)。复制指令可以沿用审稿流程，离线审阅页需要包内脚本。各平台的安装入口、出图、试听和成片条件见[使用指南](docs/agents.md)。
 
@@ -122,11 +130,12 @@ git clone https://github.com/heliospanda-design/video-director.git "$HOME/.agent
 
 - **只有对话**也能改台词、定时长和写镜头表。缺图就标“待出图”，缺音频就交试读句，保留试听待选项。
 - **能读写文件并运行 Python**，就能把已有素材做成离线审阅页。HTML 在聊天软件里打不开时，先下载，再用浏览器打开。
+- **做纯代码动画**需要能运行绘制程序、保存画面并编码视频。花盆示例用的是浏览器 Canvas 和 FFmpeg。仓库提供分镜、审阅页和成片，安装包里的 `review.py` 只生成审阅页。拍新片时，动画代码由 Agent 按确认稿编写。
 - **要做出带声音的 MP4**，还需要画面素材、录音或配音工具，以及可以剪辑、混音和导出视频的环境。能生成一段视频，不代表能按整条时间线完成剪辑。缺工具时可以[把确认稿交给其他工具续做](docs/agents.md#换工具继续拍)。
 
 两个包都含[制作流程](SKILL.md)、审阅页生成器、花盆分镜示例和原许可，不含模型、音色库、密钥或视频渲染引擎。[完整仓库 ZIP](https://github.com/heliospanda-design/video-director/archive/refs/heads/main.zip) 另含样片、测试和打包脚本。
 
-**验证范围**　花盆样片已用 Canvas 和 FFmpeg 制作。两份安装包都经过本地解压、生成审阅页和读回批注测试。平台入口依据各自文档整理，尚未在豆包等客户端逐一完成导入和出片测试。
+**验证范围**　花盆样片已在本地渲染并检查成片。两份安装包均已测试解压、生成审阅页和读回批注。各平台的安装与调用方法依据文档整理，尚未逐个客户端实测导入和出片。
 
 ## 单独生成审阅页
 
