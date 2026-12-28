@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title>明早再看一眼</title>
+  <rect width="540" height="960" fill="#FFCF84"/>
+  <circle cx="270" cy="565" r="234" fill="#FFE3A8"/>
+  <g fill="#263930">
+    <text x="40" y="65" font-size="20" font-weight="700" letter-spacing="2">窗台日记</text>
+    <text x="500" y="65" font-size="19" text-anchor="end">03 / 03</text>
+    <path d="M40 87h460" stroke="#263930" stroke-width="2"/>
+    <text x="37" y="165" font-size="65" font-weight="850">明早八点，</text>
+    <text x="37" y="242" font-size="65" font-weight="850">再提醒我。</text>
+  </g>
+  <circle cx="383" cy="349" r="68" fill="#FFFBCC"/><path d="M379 245v-22m88 52 14 -14m-3 95h23" stroke="#FAF2CE" stroke-width="8" stroke-linecap="round"/>
+  <g><path d="M278 610Q259 456 339 345M276 563Q225 458 145 465M288 489Q327 472 393 483M292 444Q257 381 214 361" fill="none" stroke="#173C34" stroke-width="10" stroke-linecap="round"/>
+    <path d="M288 451C261 366 212 342 145 358C159 433 227 452 288 451" fill="#59A362"/>
+    <path d="M294 413Q267 295 419 277Q415 391 294 413" fill="#326A46"/>
+    <path d="M271 552Q235 426 74 448Q85 544 271 552" fill="#227150"/>
+    <path d="M279 524Q342 398 474 455Q427 570 279 524" fill="#76A948"/>
+    <path d="M296 409L373 323M279 525Q350 480 421 475M261 546L136 473M268 435L196 377" fill="none" stroke="#1C4D32" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="270" cy="772" rx="193" ry="23" fill="#613B2433"/>
+    <path d="M119 573H421L388 744Q385 771 356 771H184Q155 771 152 744Z" fill="#C45B32"/>
+    <path d="M119 573H381L352 735Q347 755 326 755H157L152 742Z" fill="#E97D47"/>
+    <rect x="102" y="556" width="336" height="54" rx="22" fill="#FC9455"/>
+    <path d="M131 573H380" fill="none" stroke="#FFBA77" stroke-width="6" stroke-linecap="round"/>
+    <rect x="189" y="639" width="162" height="73" rx="25" fill="#17382E"/>
+    <text x="270" y="688" text-anchor="middle" font-weight="700" font-size="36" fill="#FFDF92">08:00</text></g>
+
+  <rect x="40" y="837" width="460" height="80" rx="40" fill="#173C34"/>
+  <circle cx="85" cy="877" r="12" fill="#DAE674"/>
+  <text x="117" y="887" fill="#FFCF84" font-size="27" font-weight="700">明早 08:00 提醒</text>
+  <path d="M430 877H462m-11 -11 11 11 -11 11" stroke="#FFCF84" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

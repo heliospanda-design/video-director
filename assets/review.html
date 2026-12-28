@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>开拍前审阅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#24221f;background:#f8f6f0;font:15px/1.55 "PingFang SC","Microsoft YaHei",sans-serif}main{width:min(1120px,92vw);margin:auto}button,input,textarea,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:0;background:none;padding:9px 14px;font-weight:640;border-radius:9px}button:hover{background:#efe6ce}button:focus-visible,textarea:focus,select:focus{outline:3px solid #dc9e19}button:disabled{opacity:.35}p,h1,h2,h3{margin:0}h1{font-size:clamp(28px,3.1vw,44px);line-height:1.22;letter-spacing:-.04em;margin:22px 0 10px}h2{font-size:23px;line-height:1.35;letter-spacing:-.018em;margin:8px 0}h3{font-size:18px}label{cursor:pointer}
+header,.row,.tabs,.arrows,.check,.line,.navBar{display:flex;align-items:center;gap:12px}.row,.arrows,.navBar{justify-content:space-between;flex-wrap:wrap}
+header{min-height:72px;border-bottom:2px solid #25221d;font-weight:720}header img{width:122px;max-height:49px;object-fit:contain}header span{padding-left:17px;border-left:1px solid #cfc7ba}#export{margin-left:auto;background:#28221a;color:#fffbee;padding:10px 20px;font-size:14px}
+#info{color:#675e51;font-size:14px}.value{font-size:17px;margin-bottom:3px}#brief{color:#72624b;font-size:14px;margin-top:6px}.tabs{gap:6px;background:#ebe6db;border-radius:13px;padding:5px;margin:20px 0 24px;display:grid;grid-template-columns:repeat(4,1fr)}.tabs button{padding:12px 7px;font-size:16px}.tabs .on{background:#ffcd2b;color:#201a12}.tabs i{font:700 14px Arial,sans-serif;margin-right:10px}
+#needs{color:#953917;margin:12px 0}section[hidden],[hidden]{display:none!important}
+.deck{display:grid;grid-template-columns:minmax(230px,35%) minmax(0,1fr);gap:clamp(25px,4vw,62px);max-width:1020px;margin:auto}
+.art{width:100%;display:block;max-height:622px;object-fit:contain;object-position:center top;border-radius:5px}
+#stay{align-self:start;min-width:0;position:sticky;top:14px}.thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(34px,1fr));gap:4px;margin-top:13px}.thumbs button{padding:0;overflow:hidden;border-radius:3px;border:2px solid transparent;position:relative;opacity:.7}.thumbs button.sel{border-color:#221a13;opacity:1}.thumbs img{display:block;width:100%;height:52px;object-fit:cover}.thumbs span{display:block;background:#31261c;color:white;font:11px Arial;padding:3px 0}
+#scene{flex:1 1 auto;min-width:0;max-width:100%;background:#fffdf9;border:1px solid #d7cdb9;border-radius:8px;padding:10px;font-size:14px}.meta{font-size:14px;color:#8b4526;font-weight:670}.arrows{margin:14px 0}.arrows button{background:#eae3d6}#next{color:#fffbee;background:#30271c}
+#script,#plan{padding:15px 0;border-block:1px solid #d9d1c1}.line{align-items:flex-start;margin-bottom:13px;gap:10px}.line:last-child{margin-bottom:0}.line b{flex:0 0 82px;padding-top:8px;color:#ac3b20}.line textarea{font-size:18px;font-weight:600;line-height:1.55}
+textarea{display:block;border-radius:8px;padding:10px 12px;background:#fffefa;border:1px solid #ded4c1;width:100%;resize:vertical;min-height:47px}
+#plan dt{font-weight:680;color:#9a411d}#plan dd{font-size:17px;margin:2px 0 14px}.subtle,small{font-size:13px;color:#786d5c}#sceneNote{margin-top:17px}#sceneNote textarea,#general textarea{margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:17px;margin:16px 0 21px}.portrait,.voice{background:#fffef9;border:1px solid #e7dfd1;border-radius:13px;padding:17px}.portrait img{height:285px;width:100%;object-fit:contain;background:#ffefbb;border-radius:7px;display:block;margin-bottom:17px}.portrait p{color:#655949}.voice{display:flex;flex-direction:column;gap:10px}.voice label{font-weight:675;font-size:17px}.voice p{flex:1;font-size:16px}.voice.chosen{border-color:#bf8324;background:#fff6dd}.voice audio{width:100%;height:43px;min-width:0}input{accent-color:#834019}.listen{border-top:1px solid #e3d9c9;padding-top:20px}.listen h3{font-size:22px}.portrait small{display:block;margin-top:14px}.check{margin-top:16px;font-size:14px;font-weight:620}.check input{width:19px;height:19px;flex-shrink:0}.nextStep{background:#ffcd2b;margin-left:auto}
+#bottom{border-top:1px solid #d5cbb9;margin-top:27px;padding:18px 0 36px}.notice{margin:12px 0;color:#71624e;font-size:13px}.blank{min-height:120px;background:#eee8d9;border-radius:9px;display:grid;place-items:center;color:#745f47}.missing{color:#9c341b}#all{margin:16px auto 0;padding:15px 0;border-top:1px solid #dfd7c7}#all p{margin-bottom:8px;overflow-wrap:anywhere}.line textarea{min-width:0}summary{font-weight:650;color:#7a4218}#all strong{color:#a14225}#all article{border-top:1px solid #e4dac7;margin-top:13px;padding:13px 0}.stamp{font:13px/1.7 Arial,sans-serif;letter-spacing:.03em;color:#7b6b51}
+@media(max-width:740px){header{min-height:62px;gap:8px;font-size:13px}header img{width:87px}header span{padding-left:8px}#export{padding:9px;font-size:13px}h1{margin-top:18px}.value{font-size:15px}#info,#brief{font-size:12px}.tabs{gap:3px;margin:15px 0}.tabs i{display:none}.tabs button{font-size:14px;padding:10px 1px}.deck{display:flex;flex-direction:column;gap:15px}#stay{position:static;width:100%}.art{max-height:35svh;margin:auto}.thumbs{grid-template-columns:repeat(8,minmax(0,1fr))}.thumbs img{height:37px}.thumbs button{min-width:0}.line b{flex-basis:64px;font-size:14px}.line textarea{font-size:16px}.check{gap:5px}.nextStep{font-size:14px}.portrait img{height:218px}.row{gap:7px}.arrows{margin:10px 0}h2{font-size:21px}}
+/* Review controls also work when this file is opened without a server. */
+body{background:#faf9f4;color:#20261f;-webkit-font-smoothing:antialiased}
+header{gap:18px;border-bottom:1px solid #d9d9ce;min-height:66px}
+header strong{font-size:20px;color:#164d3b;letter-spacing:-.03em}
+header span{color:#5a5b51;font-weight:550}
+header #export{background:#174b39;margin-left:0;color:white}
+#galleryButton{margin-left:auto;border:1px solid #d8dace;padding:9px 16px;font-size:14px;background:#fff}
+#galleryButton:hover{background:#eff4ed}
+h1{font-weight:780;margin:19px 0 7px}
+#info,#brief{font-size:14px;color:#65685d}
+.tabs{background:#eaece4;margin:18px 0 22px}
+.tabs .on,.nextStep{background:#ffda69;color:#262719}
+.deck{max-width:1030px;gap:clamp(20px,4vw,58px)}
+#photo img{border-radius:12px;width:auto;max-width:100%;height:auto;max-height:clamp(290px,53vh,610px);margin:auto;box-shadow:0 6px 23px #37281911}
+.thumbs{grid-template-columns:repeat(auto-fit,minmax(36px,52px));gap:7px;justify-content:center}
+.thumbs img{height:57px}.thumbs span{background:#173f32}.thumbs button{border-radius:6px}
+.thumbs button.sel{opacity:1;border-color:#154d39;box-shadow:0 0 0 2px #ffcf57}
+#next{background:#194c3a}#scene{font-weight:600;background:#fff}
+#script,#plan{border-color:#deded3}.line b,#plan dt,.meta,#all strong,summary{color:#226448}.line b{flex-basis:70px}
+textarea{background:#fff;border:1px solid #d9dacc}
+#plan dl{margin:0}#plan dt{font-size:14px}#plan dd:last-child{margin:0}
+dialog{border:0;border-radius:15px;color:inherit;background:#faf9f4;width:min(1020px,94vw);max-height:90vh;padding:0 22px 18px}
+dialog::backdrop{background:#0d1813a0}
+dialog .row{background:#faf9f4;position:sticky;top:0;padding:12px 0}
+#closeGallery{font-size:22px;padding:5px 12px}
+#galleryCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:17px}
+#galleryCards button{display:flex;flex-direction:column;gap:9px;text-align:left;padding:5px}
+#galleryCards img{display:block;width:100%;max-height:54vh;object-fit:contain}
+#galleryCards span{font-size:14px}.blank{width:100%}
+#snack{position:fixed;bottom:24px;width:max-content;max-width:92vw;left:50%;transform:translateX(-50%);padding:11px 18px;background:#163f31;color:#fff;border-radius:9px}
+@media(max-width:740px){
+ header{gap:8px;min-height:58px}header strong{font-size:16px}
+ header span{display:none}#galleryButton,header #export{padding:8px 10px;font-size:13px}
+ .tabs{margin:14px 0}#photo img{max-height:36svh}#stay{position:static}.deck{gap:13px}
+ .thumbs{margin-top:10px;gap:5px;grid-template-columns:repeat(auto-fit,minmax(32px,43px))}
+ .thumbs img{height:37px}#galleryCards{grid-template-columns:1fr 1fr;gap:7px}
+ dialog{padding:0 10px 11px}.line b{flex-basis:56px}.meta{font-size:12px}
+ .arrows button{padding:8px 9px;font-size:13px}#brief,#info{font-size:12px}
+}
+@media(max-width:370px){header strong{font-size:14px}#galleryButton,header #export{padding:8px 6px}header{gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header><img id="brand" alt="" hidden><strong id="defaultBrand">Video Director</strong><span>开拍前审阅</span><button id="galleryButton">全部分镜</button><button id="export">导出意见</button></header>
+<h1 id="title"></h1><p class="value" id="value"></p><p id="info"></p><p id="brief"></p><p id="needs" hidden></p>
+<nav class="tabs" id="tabs" aria-label="审阅步骤"></nav>
+<section class="deck" id="shots">
+<div id="stay"><div id="photo"></div><div class="thumbs" id="thumbs"></div></div>
+<div>
+<div class="navBar"><select id="scene" aria-label="选择章节和镜号"></select></div>
+<div class="arrows"><button id="prev">← 上一镜</button><span class="meta" id="time"></span><button id="next">下一镜 →</button></div>
+<h2 id="heading"></h2><div id="script"></div><div id="plan"></div>
+<div id="sceneNote"><label for="note"><b>本镜批注</b></label><textarea id="note" rows="2" placeholder="台词、动作或转场，想改哪里？"></textarea></div>
+<details id="all"><summary>通读分章台词</summary><div id="long"></div></details>
+</div></section>
+<section id="cast" hidden></section>
+<section id="voices" hidden></section>
+<div id="bottom">
+<div id="general"><label for="remark"><b id="label"></b></label><textarea id="remark" rows="2"></textarea></div>
+<div class="check"><input type="checkbox" id="ok"><label for="ok" id="checkLabel"></label><button class="nextStep" id="step">下一项 →</button></div>
+<p id="result" class="notice" role="status"></p>
+<p class="notice">修改只暂存在当前浏览器。关闭前点击「导出意见」或按 ⌘S / Ctrl+S 备份，再把意见文件发回对话。勾选和导出不会启动制作，做整片请在对话里另行确认。</p>
+<div class="row"><span class="stamp" id="stamp"></span><span class="subtle" id="saved"></span></div>
+</div>
+</main>
+<dialog id="gallery" aria-labelledby="galleryTitle">
+ <div class="row"><h2 id="galleryTitle">全部分镜</h2><button id="closeGallery" aria-label="关闭">×</button></div>
+ <div id="galleryCards"></div>
+</dialog>
+<div id="snack" hidden role="status"></div>
+<script id="project" type="application/json">@@PROJECT@@</script>
+<script>
+'use strict'
+const D=JSON.parse(document.getElementById('project').textContent),$=id=>document.getElementById(id)
+const txt=(id,t)=>$(id).textContent=t
+const put=(el,tag,text,cl)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cl)n.className=cl;el.append(n);return n}
+const stages=['脚本','分镜','角色','音色'],key='video-director-'+D.stamp, shots=D.shots
+let S={stamp:D.stamp,project:D.title,version:D.version,edits:{},notes:{},choices:{},checked:{}}
+let path=0,idx=0
+for(const r of D.roles)if(r.pick)S.choices[r.name]=r.pick
+try{const local=JSON.parse(localStorage.getItem(key));if(local&&local.stamp===D.stamp)S=local}catch{}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(S));txt('saved','已暂存至此浏览器，请记得导出')}catch{txt('saved','当前浏览器无法暂存，请导出意见')}
+}
+function clear(...steps){for(let id of steps)delete S.checked[stages[id]];$('ok').checked=!!S.checked[stages[path]];tabs();save()}
+function img(parent,ref,alt,cls){
+ if(!D.assets[ref])return put(parent,'div','待补画面','blank')
+ const el=put(parent,'img',undefined,cls);el.src=D.assets[ref];el.alt=alt;return el
+}
+function time(x){const tenths=Math.round(x*10);return String(Math.floor(tenths/600)).padStart(2,'0')+':'+((tenths%600)/10).toFixed(1).padStart(4,'0')}
+function phrase(s,j){return S.edits[s.id+' / '+(j+1)]?.text??s.lines[j][1]}
+function outline(){
+ $('long').replaceChildren()
+ shots.forEach((s,i)=>{
+  let a=put($('long'),'article')
+  const b=put(a,'button',s.id+'　'+s.chapter+'　·　'+s.title+' ↗')
+  b.onclick=()=>{select(i);$('all').open=false;$('tabs').scrollIntoView()}
+  s.lines.forEach(([r],j)=>{let p=put(a,'p');put(p,'strong',r+'　');put(p,'span',phrase(s,j))})
+ })
+}
+function tabs(){
+ $('tabs').replaceChildren()
+ stages.forEach((t,i)=>{
+  const el=put($('tabs'),'button',undefined,i===path?'on':'')
+  el.setAttribute('aria-pressed',String(i===path));el.dataset.tab=i
+  put(el,'i','0'+(i+1));put(el,'span',t+(S.checked[t]?' ✓':''))
+  el.onclick=()=>step(i)
+ })
+}
+function step(i){
+ path=i;document.querySelectorAll('audio').forEach(a=>a.pause());tabs()
+ $('shots').hidden=i>1;$('cast').hidden=i!==2;$('voices').hidden=i!==3
+ $('all').hidden=i!==0;$('all').open=false
+ txt('label',stages[i]+'整体意见');txt('checkLabel',stages[i]+'这版可以')
+ $('ok').checked=!!S.checked[stages[i]];$('remark').value=S.notes[stages[i]]||''
+ txt('step',i===3?'导出意见':'下一项 · '+stages[i+1]+' →')
+ if(i<2)select(idx)
+}
+function select(i){
+ if(i<0||i>=shots.length)return
+ idx=i;const s=shots[i]
+ $('scene').value=String(i);$('photo').replaceChildren();img($('photo'),s.image,s.title,'art')
+ for(const [j,b] of [...$('thumbs').children].entries())b.classList.toggle('sel',i===j)
+ $('prev').disabled=i===0;$('next').disabled=i===shots.length-1
+ txt('time',time(s.start)+' – '+time(s.end));txt('heading',s.title)
+ $('script').hidden=path!==0;$('plan').hidden=path!==1
+ $('script').replaceChildren();$('plan').replaceChildren()
+ if(!s.lines.length)put($('script'),'span','这一镜没有台词。','subtle')
+ s.lines.forEach(([role,origin],j)=>{
+  const line=put($('script'),'div',undefined,'line')
+  put(line,'b',role)
+  const ed=put(line,'textarea');ed.value=phrase(s,j);ed.rows=Math.max(1,Math.ceil(ed.value.length/(innerWidth<740?12:23)))
+  ed.setAttribute('aria-label',s.id+' '+role+' 第'+(j+1)+'句')
+  ed.oninput=()=>{
+   const id=s.id+' / '+(j+1)
+   if(ed.value===origin)delete S.edits[id];else S.edits[id]={role,origin,text:ed.value}
+   clear(0,1);if($('all').open)outline()
+  }
+ })
+ let dl=put($('plan'),'dl')
+ const speech=s.lines.map(([who],j)=>who+'　'+phrase(s,j)).join('\n')
+ for(const [name,v] of [['画面与动作',s.action],['对白与字幕',speech],['声音',s.sound],['转场',s.transition]]){
+  if(v){put(dl,'dt',name);put(dl,'dd',v).style.whiteSpace='pre-line'}
+ }
+ $('note').value=S.notes['镜 '+s.id]||''
+}
+function cards(){
+ const actors=D.roles.filter(r=>!r.offscreen)
+ put($('cast'),'h2',actors.length?'出镜角色与主体':'本片没有出镜角色')
+ const group=put($('cast'),'div',undefined,'grid')
+ for(const r of actors){
+  let box=put(group,'article',undefined,'portrait');img(box,r.image,r.name);put(box,'h3',r.name);put(box,'p',r.look)
+  if(r.mute)put(box,'small','动作出镜 · 无台词')
+ }
+ for(const r of D.roles.filter(r=>r.offscreen))put($('cast'),'p',r.name+'　·　'+r.look)
+ if(D.silent){put($('voices'),'h2','本片无配音');return}
+ put($('voices'),'p','可逐人选声。勾选的是当前偏好，试听标签说明音源和读法。','notice')
+ for(const [ri,r] of D.roles.entries()){
+  if(r.mute)continue
+  let item=put($('voices'),'div',undefined,'listen');put(item,'h3',r.name)
+  let choices=put(item,'div',undefined,'grid')
+  if(!r.voices.length)put(choices,'p','待补试听','missing')
+  for(const v of r.voices){
+   const box=put(choices,'div',undefined,'voice')
+   const label=put(box,'label'),radio=put(label,'input')
+   radio.type='radio';radio.name='role'+ri;radio.value=v.id
+   radio.checked=S.choices[r.name]===v.id
+   if(radio.checked)box.classList.add('chosen')
+   put(label,'span',' '+v.id+'　'+v.label)
+   put(box,'p',v.text)
+   if(D.assets[v.audio]){
+    let a=put(box,'audio');a.controls=true;a.preload='metadata';a.src=D.assets[v.audio]
+    a.onplay=()=>document.querySelectorAll('audio').forEach(t=>{if(t!==a)t.pause()})
+   }else {radio.disabled=true;put(box,'p','待补可播放录音','missing')}
+   radio.onchange=()=>{
+    S.choices[r.name]=v.id;clear(3)
+    for(let t of choices.children)t.classList.toggle('chosen',t===box)
+   }
+  }
+ }
+}
+let toastTimer
+function download(){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json;charset=utf-8'}))
+ const a=document.createElement('a');a.href=url;a.download=(D.title+'-'+D.version+'-审阅意见.json').replace(/[\\/:*?"<>|]/g,'-');a.click()
+ setTimeout(()=>URL.revokeObjectURL(url),3000)
+ txt('result','请保存下载的 JSON 意见文件，再把它发回对话。')
+ txt('snack','请把下载的意见文件发回对话。')
+ $('snack').hidden=false
+ clearTimeout(toastTimer)
+ toastTimer=setTimeout(()=>$('snack').hidden=true,3200)
+}
+const t=D.title+'　/　'+D.version;document.title=t;txt('title',D.title);txt('value',D.value)
+txt('info',[D.audience,D.format,shots.length+' 镜',shots.at(-1).end+' 秒',D.version].join('　·　'))
+txt('brief',D.note||'');txt('stamp','ID  '+D.stamp)
+if(D.assets[D.logo]){$('defaultBrand').hidden=true;$('brand').src=D.assets[D.logo];$('brand').hidden=false}else{$('brand').remove()}
+if(D.needs.length){$('needs').hidden=false;txt('needs','待补或待核对　'+D.needs.join('、'))}
+shots.forEach((s,i)=>{
+ $('scene').add(new Option(s.id+'　'+s.chapter+'　·　'+s.title,i))
+ let b=put($('thumbs'),'button');b.title=s.title;if(s.image)img(b,s.image,'');put(b,'span',s.id);b.onclick=()=>select(i)
+})
+$('scene').onchange=e=>select(+e.target.value)
+$('prev').onclick=()=>select(idx-1);$('next').onclick=()=>select(idx+1)
+$('all').ontoggle=()=>{if($('all').open)outline()}
+$('ok').onchange=()=>{S.checked[stages[path]]=$('ok').checked;tabs();save()}
+function note(key,value){if(value.trim())S.notes[key]=value;else delete S.notes[key];clear(path)}
+$('note').oninput=e=>note('镜 '+shots[idx].id,e.target.value)
+$('remark').oninput=e=>note(stages[path],e.target.value)
+$('step').onclick=()=>{if(path===3)return download();step(path+1);$('tabs').scrollIntoView()}
+$('export').onclick=download
+$('galleryButton').onclick=()=>{
+ document.querySelectorAll('audio').forEach(a=>a.pause())
+ $('galleryCards').replaceChildren()
+ shots.forEach((s,i)=>{
+  const b=put($('galleryCards'),'button')
+  img(b,s.image,s.title);put(b,'span',s.id+'　'+s.title)
+  b.onclick=()=>{$('gallery').close();idx=i;step(1);$('tabs').scrollIntoView()}
+ })
+ $('gallery').showModal()
+}
+$('closeGallery').onclick=()=>$('gallery').close()
+document.onkeydown=e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'&&!e.shiftKey&&!e.altKey){
+  e.preventDefault();if(!e.repeat)download();return
+ }
+ if($('gallery').open||path>1||['INPUT','TEXTAREA','SELECT','AUDIO'].includes(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowLeft')select(idx-1);if(e.key==='ArrowRight')select(idx+1)}
+cards();step(0)
+</script>
+</body></html>

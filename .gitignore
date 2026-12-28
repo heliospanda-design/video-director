@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store
+/review.html
+/feedback.json
+*-审阅意见.json
+/work/
