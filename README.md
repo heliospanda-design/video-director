@@ -1,10 +1,29 @@
 # Video Director · 视频导演
 
-给 Codex 的视频制作 Skill。先把脚本、分镜、角色和声音放到一张能批注的审阅页上。你可以只改一句话、换一个声音，或者先试拍最难的两镜。等你确认了这一版，再做完整视频。
+给 Codex 的视频制作 Skill。先看分镜、改台词、定角色、挑声音，确认后再做成片。你也可以只改一句话，或者先试拍最难的两镜。
 
-[下载仓库 ZIP](https://github.com/heliospanda-design/video-director/archive/refs/heads/main.zip) · [试用离线示例](#先试一次) · [查看制作流程](SKILL.md) · [MITNC-1.0 许可](LICENSE)
+[安装到 Codex](#安装到-codex) · [下载仓库 ZIP](https://github.com/heliospanda-design/video-director/archive/refs/heads/main.zip) · [试用审阅页](#先试一次) · [制作流程](SKILL.md) · [MITNC-1.0 许可](LICENSE)
 
-![用智能花盆的三镜短片展示审阅界面，左侧是关键帧，右侧是画面、字幕、声音、转场与批注](examples/preview.png)
+## 从分镜到成片
+
+**《今天，还要浇水吗？》**　智能花盆概念短片 · 12 秒 · 竖版 · 无声
+
+水壶刚抬起来，花盆亮了绿灯。土还湿着，今天不用浇。点一下手机，明早八点再提醒。
+
+<table>
+  <tr>
+    <th width="71%">开拍前 · 可批注的分镜</th>
+    <th width="29%">确认后 · 完整动画</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="examples/preview.png"><img src="examples/preview.png" width="100%" alt="智能花盆审阅页，左侧是关键帧，右侧可以查看动作、字幕、转场并批注"></a></td>
+    <td align="center"><a href="https://github.com/heliospanda-design/video-director/raw/refs/heads/main/examples/planter/planter.mp4"><img src="examples/planter/planter.gif" width="100%" alt="12 秒完整动画，从停住水壶、检测湿度到设置明早八点的提醒。点击下载高清 MP4"></a></td>
+  </tr>
+</table>
+
+**[下载高清 MP4](https://github.com/heliospanda-design/video-director/raw/refs/heads/main/examples/planter/planter.mp4)**　1080 × 1920 · 60 fps　｜　[看三镜脚本](examples/planter/review.json)　｜　[查看审阅页大图](examples/preview.png)
+
+这支短片沿用示例的三张关键帧，用 Canvas 逐帧绘制水滴、叶片和手机交互，再用 FFmpeg 合成。你可以对照第二镜，看看花盆的绿灯怎样接到手机上的提醒开关。
 
 ## 先试一次
 
